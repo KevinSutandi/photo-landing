@@ -82,11 +82,11 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="bg-cream min-h-screen">
+    <main className="photo-home">
       <Hero />
-      <AboutMe />
       <MiniGallery />
+      <AboutMe />
       <Contact />
-    </div>
+    </main>
   )
 }

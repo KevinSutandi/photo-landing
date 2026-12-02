@@ -59,14 +59,14 @@ export default function Topbar() {
             {/* Desktop Navigation */}
             <div className="hidden items-center space-x-8 md:flex">
               <Link
-                href="https://gallery.kevinsutandi.com"
+                href="#curated-gallery"
                 className={`text-sm font-medium tracking-wider uppercase transition-all duration-300 ${
                   isScrolled
                     ? 'text-coffee/80 hover:text-coffee'
                     : 'text-white/90 hover:text-white'
                 }`}
               >
-                Recent Work
+                Selected work
               </Link>
               <Link
                 href="#contact"
@@ -130,6 +130,7 @@ export default function Topbar() {
                   : 'text-white hover:bg-white/10'
               }`}
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
             >
               <div className="flex h-6 w-6 flex-col items-center justify-center">
                 <span
@@ -162,14 +163,14 @@ export default function Topbar() {
         <div className="bg-coffee/95 absolute inset-0 backdrop-blur-md"></div>
         <div className="relative flex h-full flex-col items-center justify-center space-y-8 px-4">
           <Link
-            href="https://gallery.kevinsutandi.com"
+            href="#curated-gallery"
             onClick={() => setIsOpen(false)}
             className={`text-warm-white hover:text-soft-gold transform text-2xl font-light tracking-wider transition-all duration-200 ${
               isOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
             }`}
             style={{ transitionDelay: isOpen ? '0.1s' : '0s' }}
           >
-            Recent Work
+            Selected work
           </Link>
           <Link
             href="#contact"

@@ -5,16 +5,11 @@ import SocialMedia from './contact/SocialMedia'
 
 export default function Contact() {
   return (
-    <div
+    <section
       id="contact"
-      className="from-cream to-warm-cream h-full bg-gradient-to-t px-6 py-5"
+      className="photo-contact"
+      aria-labelledby="contact-title"
     >
-      <div className="mb-20 flex items-center justify-center space-x-4">
-        <div className="bg-accent-gold h-0.5 w-16"></div>
-        <div className="bg-accent-gold animate-gentle-pulse h-2 w-2 rounded-full"></div>
-        <div className="bg-accent-gold h-0.5 w-16"></div>
-      </div>
-
       <div className="container mx-auto max-w-6xl">
         <ContactHeader />
 
@@ -27,6 +22,6 @@ export default function Contact() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

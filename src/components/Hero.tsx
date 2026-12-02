@@ -6,6 +6,7 @@ import Autoplay from 'embla-carousel-autoplay'
 import Image from 'next/image'
 import Fade from 'embla-carousel-fade'
 import AnimatedScribble from './hero/AnimatedScribble'
+import { CDN_BASE } from '@/constants/gallery'
 
 export default function Hero() {
   const [isMobile, setIsMobile] = useState<boolean | null>(null) // null means not yet determined
@@ -36,18 +37,18 @@ export default function Hero() {
   )
 
   const images = [
-    `${process.env.NEXT_PUBLIC_CDN_URL}/Hero-2.jpg`,
-    `${process.env.NEXT_PUBLIC_CDN_URL}/Hero-1.jpg`,
-    `${process.env.NEXT_PUBLIC_CDN_URL}/Hero-3.jpg`,
-    `${process.env.NEXT_PUBLIC_CDN_URL}/Hero-4.jpg`,
-    `${process.env.NEXT_PUBLIC_CDN_URL}/Hero-5.jpg`,
+    `${CDN_BASE}/portfolio/refresh-20261202/hero/desktop-01.webp`,
+    `${CDN_BASE}/portfolio/refresh-20261202/hero/desktop-02.webp`,
+    `${CDN_BASE}/portfolio/refresh-20261202/hero/desktop-03.webp`,
+    `${CDN_BASE}/portfolio/refresh-20261202/hero/desktop-04.webp`,
+    `${CDN_BASE}/portfolio/refresh-20261202/hero/desktop-05.webp`,
   ]
 
   const verticalImages = [
-    `${process.env.NEXT_PUBLIC_CDN_URL}/Hero-1-Vertical.jpg`,
-    `${process.env.NEXT_PUBLIC_CDN_URL}/Hero-2-Vertical.jpg`,
-    `${process.env.NEXT_PUBLIC_CDN_URL}/Hero-3-Vertical.jpg`,
-    `${process.env.NEXT_PUBLIC_CDN_URL}/Hero-4-Vertical.jpg`,
+    `${CDN_BASE}/portfolio/refresh-20261202/hero/mobile-01.webp`,
+    `${CDN_BASE}/portfolio/refresh-20261202/hero/mobile-02.webp`,
+    `${CDN_BASE}/portfolio/refresh-20261202/hero/mobile-03.webp`,
+    `${CDN_BASE}/portfolio/refresh-20261202/hero/mobile-04.webp`,
   ]
 
   // Choose images based on screen size

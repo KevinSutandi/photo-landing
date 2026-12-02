@@ -1,32 +1,222 @@
+export const CDN_BASE = (
+  process.env.NEXT_PUBLIC_CDN_URL || 'https://d1bugkm91hs7l7.cloudfront.net'
+).replace(/\/$/, '')
+
 export const GRADUATION_PHOTOS = [
-  'graduation-1.jpg',
-  'graduation-3.jpg',
-  'graduation-4.jpg',
-  'graduation-5.jpg',
-  'graduation-6.jpg',
-  'graduation-7.jpg',
-  'graduation-12.jpg',
-  'graduation-8.jpg',
-  'graduation-9.jpg',
-  'graduation-10.jpg',
-  'graduation-11.jpg',
-  'graduation-15.jpg',
-  'graduation-13.jpg',
-  'graduation-14.jpg',
-  'graduation-16.jpg',
-  'graduation-2.jpg',
-  'graduation-17.jpg',
-  'graduation-18.jpg',
-  'graduation-19.jpg',
-  'graduation-20.jpg',
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-01.webp',
+    width: 1600,
+    height: 1066,
+    alt: 'Graduate on the steps of the Sydney Opera House',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-02.webp',
+    width: 1067,
+    height: 1600,
+    alt: 'Portrait of a graduate between blurred passers-by',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-03.webp',
+    width: 1280,
+    height: 853,
+    alt: 'Two friends hugging candidly',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-04.webp',
+    width: 1600,
+    height: 1066,
+    alt: 'Graduate in pink sitting beside a railing',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-05.webp',
+    width: 1067,
+    height: 1600,
+    alt: 'Graduate silhouetted against tall gridded windows',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-06.webp',
+    width: 1280,
+    height: 1920,
+    alt: 'Graduate with a bouquet in front of leafy ivy and lens flare',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-07.webp',
+    width: 1600,
+    height: 1067,
+    alt: 'Graduate silhouetted in a bright corridor',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-08.webp',
+    width: 1280,
+    height: 854,
+    alt: 'Hands holding a graduation cap on the grass',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-09.webp',
+    width: 1280,
+    height: 1920,
+    alt: 'Graduate tossing a cap in a sandstone courtyard',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-10.webp',
+    width: 1280,
+    height: 1920,
+    alt: 'Portrait beside the Sydney Harbour Bridge',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-11.webp',
+    width: 853,
+    height: 1280,
+    alt: 'Black-and-white motion blur of a graduate moving in heels',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-12.webp',
+    width: 1067,
+    height: 1600,
+    alt: 'Graduate framed by sweeping cream staircases',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-13.webp',
+    width: 1280,
+    height: 1920,
+    alt: 'Black-and-white portrait in a grand hall',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-14.webp',
+    width: 1280,
+    height: 854,
+    alt: 'Graduate reclining across red pews in a sunlit hall',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-15.webp',
+    width: 1280,
+    height: 853,
+    alt: 'Black-and-white candid of graduates in a cloister',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-16.webp',
+    width: 1280,
+    height: 1920,
+    alt: 'Graduate framed by the UNSW campus ring',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-17.webp',
+    width: 853,
+    height: 1280,
+    alt: 'Graduate shading her eyes in bright afternoon sun',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-18.webp',
+    width: 853,
+    height: 1280,
+    alt: 'Graduate and friends posing playfully inside a yellow frame',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-19.webp',
+    width: 1067,
+    height: 1600,
+    alt: 'Friends tossing their graduation caps together',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-20.webp',
+    width: 1280,
+    height: 1920,
+    alt: 'Graduate holding a scroll on campus',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-21.webp',
+    width: 853,
+    height: 1280,
+    alt: 'Graduate seated in the pews beneath a glowing window',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-22.webp',
+    width: 1280,
+    height: 1920,
+    alt: 'Raised graduation cap against a blue sky',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-23.webp',
+    width: 1600,
+    height: 1066,
+    alt: 'Graduates and friends in a black-and-white group photo',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-24.webp',
+    width: 853,
+    height: 1280,
+    alt: 'Graduate seated beneath a statue in a leafy garden',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-25.webp',
+    width: 853,
+    height: 1280,
+    alt: 'Graduate descending a staircase beside a wall of coloured stripes',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-26.webp',
+    width: 853,
+    height: 1280,
+    alt: 'Graduate framed by a blurred wooden banister',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-27.webp',
+    width: 1067,
+    height: 1600,
+    alt: 'Close-up of hands holding a decorated graduation cap',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-28.webp',
+    width: 853,
+    height: 1280,
+    alt: 'Graduate seated on sandstone in soft afternoon light',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-29.webp',
+    width: 1280,
+    height: 1920,
+    alt: 'Graduate in an orange spiral staircase',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-30.webp',
+    width: 1280,
+    height: 1920,
+    alt: 'Backlit graduate at Sydney Harbour',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-31.webp',
+    width: 1280,
+    height: 853,
+    alt: 'Overhead flash portrait of a graduate with flowers on the grass',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-32.webp',
+    width: 1067,
+    height: 1600,
+    alt: 'Graduate on a sunlit staircase',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-33.webp',
+    width: 1280,
+    height: 1920,
+    alt: 'Friends lifting a graduate on their shoulders',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-34.webp',
+    width: 1280,
+    height: 1920,
+    alt: 'Two graduates behind a bouquet of sunflowers',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-35.webp',
+    width: 1600,
+    height: 1067,
+    alt: 'Graduate on historic sandstone steps',
+  },
+  {
+    src: 'portfolio/refresh-20261202/grid/photo-36.webp',
+    width: 1280,
+    height: 854,
+    alt: 'Graduate at the far end of a sunlit, red-carpeted hall',
+  },
 ]
-
-export const BASE_URL = `${process.env.NEXT_PUBLIC_CDN_URL}/grad/`
-
-export const MASONRY_BREAKPOINTS = {
-  default: 4,
-  1100: 3,
-  500: 2,
-}
-
-export const MAX_RETRY_COUNT = 3

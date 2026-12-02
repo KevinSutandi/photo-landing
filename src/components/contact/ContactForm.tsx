@@ -1,17 +1,27 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { TextInput, Textarea, Select, Group, Stack } from '@mantine/core'
 import { DateTimePicker } from '@mantine/dates'
 import { useForm } from '@mantine/form'
 import { notifications } from '@mantine/notifications'
+import {
+  contactEventTypes,
+  contactLimits,
+  isContactEmail,
+} from '@/lib/contact-rules'
+import ContactChallenge from './ContactChallenge'
 import SuccessMessage from './SuccessMessage'
+
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()
 
 export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
-  const [formStartTime] = useState(Date.now())
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+  const [challengeVersion, setChallengeVersion] = useState(0)
+  const submissionInFlight = useRef(false)
 
   const form = useForm({
     initialValues: {
@@ -22,27 +32,27 @@ export default function ContactForm() {
       date: '',
       message: '',
       refferer: '',
-      honeypot: '', // Honeypot field - should remain empty
+      honeypot: '',
     },
     validate: {
-      name: (value) => (!value ? 'Name is required' : null),
+      name: (value) => (!value.trim() ? 'Name is required' : null),
       email: (value) =>
-        !/^\S+@\S+\.\S+$/.test(value) ? 'Invalid email' : null,
+        !isContactEmail(value.trim()) ? 'Invalid email' : null,
       eventType: (value) => (!value ? 'Please select an event type' : null),
       date: (value) => (!value ? 'Please select a date' : null),
-      message: (value) => (!value ? 'Please tell us about your vision' : null),
+      message: (value) =>
+        !value.trim() ? 'Please tell us about your vision' : null,
     },
   })
 
   const handleSubmit = async (values: typeof form.values) => {
+    if (submissionInFlight.current || (turnstileSiteKey && !turnstileToken))
+      return
+    submissionInFlight.current = true
     setIsSubmitting(true)
 
     try {
-      // Prepare submission data with security measures
-      const submissionData = {
-        ...values,
-        submittedAt: formStartTime, // Send when form was loaded for timing analysis
-      }
+      const submissionData = { ...values, turnstileToken }
 
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -73,7 +83,6 @@ export default function ContactForm() {
         form.reset()
       }, 5000)
     } catch (error) {
-      console.error('Form submission error:', error)
       const errorMessage =
         error instanceof Error
           ? error.message
@@ -86,6 +95,9 @@ export default function ContactForm() {
         autoClose: 7000,
       })
     } finally {
+      submissionInFlight.current = false
+      setTurnstileToken(null)
+      setChallengeVersion((version) => version + 1)
       setIsSubmitting(false)
     }
   }
@@ -105,7 +117,9 @@ export default function ContactForm() {
               <Group grow>
                 <TextInput
                   label="Your Name"
-                  placeholder="John Doe"
+                  placeholder="Your full name"
+                  autoComplete="name"
+                  maxLength={contactLimits.name}
                   withAsterisk
                   {...form.getInputProps('name')}
                 />
@@ -114,6 +128,8 @@ export default function ContactForm() {
                   label="Email Address"
                   placeholder="john@example.com"
                   type="email"
+                  autoComplete="email"
+                  maxLength={contactLimits.email}
                   withAsterisk
                   {...form.getInputProps('email')}
                 />
@@ -124,6 +140,8 @@ export default function ContactForm() {
                   label="Phone Number"
                   placeholder="+61 400 000 000"
                   type="tel"
+                  autoComplete="tel"
+                  maxLength={contactLimits.phone}
                   {...form.getInputProps('phone')}
                 />
 
@@ -131,13 +149,7 @@ export default function ContactForm() {
                   label="Event Type"
                   placeholder="Select an event"
                   withAsterisk
-                  data={[
-                    { value: 'graduation', label: 'Graduation' },
-                    { value: 'pre-wedding', label: 'Pre-Wedding' },
-                    { value: 'corporate', label: 'Corporate Event' },
-                    { value: 'portrait', label: 'Portrait Session' },
-                    { value: 'other', label: 'Other' },
-                  ]}
+                  data={[...contactEventTypes]}
                   {...form.getInputProps('eventType')}
                 />
               </Group>
@@ -150,19 +162,20 @@ export default function ContactForm() {
                 timePickerProps={{
                   withDropdown: true,
                   popoverProps: { withinPortal: false },
-                  format: '12h'
+                  format: '12h',
                 }}
                 {...form.getInputProps('date')}
               />
 
               <TextInput
-                label="Refferer"
+                label="Referrer"
+                maxLength={contactLimits.refferer}
                 placeholder="Where did you hear about me?"
                 {...form.getInputProps('refferer')}
               />
 
-              {/* Honeypot field - hidden from users, visible to bots */}
               <div
+                aria-hidden="true"
                 style={{
                   position: 'absolute',
                   left: '-9999px',
@@ -171,8 +184,8 @@ export default function ContactForm() {
                 }}
               >
                 <TextInput
-                  label="Leave this field empty"
-                  placeholder="Do not fill this field"
+                  label="Company website"
+                  name="company_website"
                   tabIndex={-1}
                   autoComplete="off"
                   {...form.getInputProps('honeypot')}
@@ -183,13 +196,24 @@ export default function ContactForm() {
                 label="Tell me about your vision"
                 placeholder="Share your ideas, style preferences, location, and any special moments you'd like to capture..."
                 rows={5}
+                maxLength={contactLimits.message}
                 withAsterisk
                 {...form.getInputProps('message')}
               />
 
+              {turnstileSiteKey && (
+                <ContactChallenge
+                  key={challengeVersion}
+                  siteKey={turnstileSiteKey}
+                  onTokenChange={setTurnstileToken}
+                />
+              )}
+
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={
+                  isSubmitting || (!!turnstileSiteKey && !turnstileToken)
+                }
                 className="bg-coffee hover:bg-dark-coffee disabled:bg-coffee/70 text-warm-white warm-shadow-lg flex w-full transform cursor-pointer items-center justify-center space-x-2 rounded-lg px-6 py-4 font-medium transition-all duration-300 hover:scale-105 disabled:scale-100 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
@@ -199,7 +223,11 @@ export default function ContactForm() {
                   </>
                 ) : (
                   <>
-                    <span>Send Message</span>
+                    <span>
+                      {turnstileSiteKey && !turnstileToken
+                        ? 'Waiting for spam check…'
+                        : 'Send Enquiry'}
+                    </span>
                     <svg
                       className="h-5 w-5"
                       fill="none"
